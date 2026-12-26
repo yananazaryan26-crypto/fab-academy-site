@@ -5,6 +5,11 @@ copyright: Հեղինակային իրավունք 2026 Յանա Նազարյա�
 
 site_url: https://yananazaryan26-crypto.github.io/fab-academy-site/
 
+extra_css:
+  - stylesheets/extra.css
+  - stylesheets/tiles.css
+  - stylesheets/palette.css
+  
 extra:
   # Set your own social media below (or remove)
   social:
@@ -20,13 +25,22 @@ extra:
 
 theme:
   name: material
+  logo: images/logo.png
+  favicon: images/logo.png
   palette:
-    # try other colors https://squidfunk.github.io/mkdocs-material/getting-started/#primary-colors
-    primary: deep
-    accent: indigo
+    - scheme: default
+      primary: black
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: Անցնել մուգ թեմային
+    - scheme: slate
+      primary: black
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Անցնել բաց թեմային
   font:
-    # See available fonts at https://fonts.google.com/
-    text: Ubuntu
     code: Ubuntu Mono
   icon:
     logo: material/school
@@ -34,6 +48,8 @@ theme:
   features:
     - navigation.tabs
     - navigation.instant
+    - navigation.top
+    - search.suggest
 
 plugins:
   - search

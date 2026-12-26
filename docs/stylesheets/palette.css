@@ -1,0 +1,184 @@
+/* Light-dominant design: Rothko tones + blue-gray accent. Load this file LAST in extra_css. */
+
+/*
+  #CDCBBE page      #D6D4C8 cards      #B8B6A9 bands
+  #8E8C7F lines     #383933 dark brown-gray    #2E2F2A text
+  #5a6290 accent    #848bac light accent
+*/
+
+:root {
+  --hero-text: #2E2F2A;
+  --hero-muted: #383933;
+  --hero-btn: #5a6290;
+  --hero-btn-hover: #4a5280;
+  --hero-btn-text: #ffffff;
+}
+
+/* LIGHT mode (main look) */
+:root,
+[data-md-color-scheme="default"] {
+  --site-bg: #CDCBBE;
+  --site-head: #CDCBBE;
+  --site-text: #2E2F2A;
+  --site-muted: #383933;
+  --site-btn: #2E2F2A;
+  --site-btn-hover: #4a5280;
+  --site-btn-text: #CDCBBE;
+  --site-card: #D6D4C8;
+  --site-line: #8E8C7F;
+  --md-default-bg-color: #CDCBBE;
+  --md-default-fg-color: #2E2F2A;
+  --md-primary-fg-color: #CDCBBE;
+  --md-primary-bg-color: #2E2F2A;
+  --md-primary-bg-color--light: #383933;
+  --md-typeset-a-color: #4a5280;
+  --md-accent-fg-color: #4a5280;
+  --md-code-bg-color: #D6D4C8;
+  --md-code-fg-color: #2E2F2A;
+  --md-footer-bg-color: #2E2F2A;
+  --md-footer-bg-color--dark: #2E2F2A;
+  --md-footer-fg-color: #CDCBBE;
+  --md-footer-fg-color--light: #D6D4C8;
+}
+
+/* DARK mode (optional, via the toggle) */
+[data-md-color-scheme="slate"] {
+  --hero-text: #E8E8DC;
+  --hero-muted: #D3D1C3;
+  --hero-btn: #848bac;
+  --hero-btn-hover: #9aa1c2;
+  --hero-btn-text: #2E2F2A;
+  --site-bg: #2E2F2A;
+  --site-head: #2E2F2A;
+  --site-text: #E8E8DC;
+  --site-muted: #D3D1C3;
+  --site-btn: #848bac;
+  --site-btn-hover: #9aa1c2;
+  --site-btn-text: #2E2F2A;
+  --site-card: #383933;
+  --site-line: #5f6169;
+  --md-default-bg-color: #2E2F2A;
+  --md-default-bg-color--light: #383933;
+  --md-default-fg-color: #E8E8DC;
+  --md-primary-fg-color: #2E2F2A;
+  --md-primary-bg-color: #E8E8DC;
+  --md-primary-bg-color--light: #D3D1C3;
+  --md-typeset-a-color: #a9b0d0;
+  --md-accent-fg-color: #848bac;
+  --md-code-bg-color: #383933;
+  --md-code-fg-color: #E8E8DC;
+}
+
+/* links inside paragraphs and lists get an underline */
+.md-typeset p a,
+.md-typeset li a {
+  text-decoration: underline;
+  text-decoration-color: #9D9B8E;
+  text-underline-offset: 0.2em;
+}
+
+/* HEADER follows the mode (cream in light, dark in dark) */
+.md-header,
+.md-tabs {
+  background-color: var(--site-head) !important;
+  color: var(--site-text) !important;
+}
+.md-header__title,
+.md-header__button,
+.md-header .md-icon,
+.md-tabs__link,
+.md-search__icon,
+.md-search__input {
+  color: var(--site-text) !important;
+}
+.md-search__input::placeholder { color: var(--site-muted) !important; opacity: 1; }
+.md-search__form { background-color: rgba(46, 47, 42, 0.07); }
+[data-md-color-scheme="slate"] .md-search__form { background-color: rgba(205, 203, 190, 0.1); }
+
+/* HERO: text on top, the bottom part is reserved for the hands so text never covers them */
+.hero {
+  min-height: 0;
+  place-items: start center;
+  align-content: start;
+  padding: clamp(2rem, 4vw, 3.5rem) 1.5rem calc(30vw + 1rem);
+  background:
+    linear-gradient(180deg, rgba(205, 203, 190, 0.62) 0%, rgba(205, 203, 190, 0) 52%),
+    linear-gradient(#E2E3DE, #E2E3DE),
+    url("../images/hero.jpg") center bottom / 100% auto no-repeat #CDCBBE;
+  background-blend-mode: normal, multiply, normal;
+}
+[data-md-color-scheme="slate"] .hero {
+  background:
+    linear-gradient(180deg, rgba(46, 47, 42, 0.84) 0%, rgba(46, 47, 42, 0.95) 100%),
+    url("../images/hero.jpg") center bottom / 100% auto no-repeat #2E2F2A;
+}
+.md-typeset .hero-title {
+  font-size: clamp(1.8rem, 4vw, 3.6rem);
+  font-weight: 700;
+}
+@media (max-width: 760px) {
+  .hero {
+    padding-bottom: calc(48vw + 1rem);
+    background-size: 100% 100%, 100% 100%, 160% auto;
+  }
+  [data-md-color-scheme="slate"] .hero { background-size: 100% 100%, 160% auto; }
+}
+
+/* "About me" BAND */
+.block:has(.links-row) {
+  position: relative;
+  left: 50%;
+  margin: 0 0 0 -50vw;
+  width: 100vw;
+  max-width: none;
+  padding: 4.5rem max(1.5rem, calc((100vw - 70rem) / 2)) 4.5rem;
+  background: #B8B6A9;
+}
+.md-typeset .block:has(.links-row) a.pill {
+  background: #2E2F2A;
+  color: #CDCBBE;
+  border-color: #2E2F2A;
+  text-decoration: none;
+}
+.md-typeset .block:has(.links-row) a.pill:hover,
+.md-typeset .block:has(.links-row) a.pill:focus-visible {
+  background: #5a6290;
+  border-color: #5a6290;
+  color: #ffffff;
+}
+[data-md-color-scheme="slate"] .block:has(.links-row) { background: #383933; }
+[data-md-color-scheme="slate"] .md-typeset .block:has(.links-row) a.pill {
+  background: #848bac;
+  color: #2E2F2A;
+  border-color: #848bac;
+}
+
+/* WEEK TILES: light shade over the photo (photos themselves are unchanged) */
+.tiles { background: var(--site-line); }
+.md-typeset a.tile { background: #D6D4C8; color: #2E2F2A; }
+.md-typeset a.tile::before { background: rgba(214, 212, 200, 0.74); }
+.md-typeset a.tile:hover::before,
+.md-typeset a.tile:focus-visible::before { background: rgba(132, 139, 172, 0.8); }
+.md-typeset a.tile:focus-visible { outline-color: #2E2F2A; }
+.tile-week { color: #383933; text-shadow: none; }
+.tile-title { color: #2E2F2A; text-shadow: 0 0 14px rgba(205, 203, 190, 0.8); }
+.md-typeset a.tile:hover .tile-week,
+.md-typeset a.tile:hover .tile-title,
+.md-typeset a.tile:focus-visible .tile-week,
+.md-typeset a.tile:focus-visible .tile-title { color: #ffffff; text-shadow: 0 1px 8px rgba(46, 47, 42, 0.5); }
+@media (hover: none) {
+  .md-typeset a.tile::before { background: rgba(214, 212, 200, 0.6); }
+}
+[data-md-color-scheme="slate"] .md-typeset a.tile { background: #383933; color: #ffffff; }
+[data-md-color-scheme="slate"] .md-typeset a.tile::before { background: rgba(46, 47, 42, 0.7); }
+[data-md-color-scheme="slate"] .md-typeset a.tile:focus-visible { outline-color: #ffffff; }
+[data-md-color-scheme="slate"] .tile-week { color: #D3D1C3; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5); }
+[data-md-color-scheme="slate"] .tile-title { color: #ffffff; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55); }
+
+/* LOGO (YN.) in the header, like Mohammed's "MA." */
+.md-header__button.md-logo { padding: 0 0.4rem; margin: 0; }
+.md-header__button.md-logo img { height: 1.9rem; width: auto; }
+[data-md-color-scheme="slate"] .md-header__button.md-logo img { filter: invert(1); }
+
+/* optional: to show only the logo (no site name text), remove the slashes and stars around the next line */
+/* .md-header__title .md-header__ellipsis { display: none; } */
